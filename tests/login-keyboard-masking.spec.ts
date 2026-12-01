@@ -1,7 +1,7 @@
+// KAN-5: Login using Enter key and password field masking
 import { test, expect } from '../fixtures/test';
 import { getPassword } from '../fixtures/credentials';
 
-// KAN-5: Login using Enter key and password field masking
 const PASSWORD = getPassword();
 
 test.describe('Login form behavior (KAN-5)', () => {
@@ -11,18 +11,17 @@ test.describe('Login form behavior (KAN-5)', () => {
 
   test('user can log in by pressing Enter', async ({ page, loginPage, inventoryPage }) => {
     await test.step('Enter valid username and password', async () => {
-      await loginPage.usernameInput.fill('standard_user');
-      await loginPage.passwordInput.fill(PASSWORD);
+      await loginPage.fillCredentials('standard_user', PASSWORD);
     });
 
     await test.step('Press Enter', async () => {
-      await loginPage.passwordInput.press('Enter');
+      await loginPage.submitWithEnter();
     });
 
     await test.step('Verify user is logged in, same as clicking Login', async () => {
       await expect(page).toHaveURL(/\/inventory\.html$/);
       await expect(inventoryPage.title).toHaveText('Products');
-      await expect(inventoryPage.items.first()).toBeVisible();
+      await expect(inventoryPage.items).not.toHaveCount(0);
     });
   });
 

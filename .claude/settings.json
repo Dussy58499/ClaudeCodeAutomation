@@ -1,14 +1,26 @@
 {
+  "enabledMcpjsonServers": ["playwright"],
   "permissions": {
     "allow": [
       "Bash(npm run jira -- get *)",
       "Bash(npm run jira -- list *)",
       "Bash(npm run jira -- note *)",
       "Bash(npx playwright test *)",
+      "Bash(npx playwright show-trace *)",
       "Bash(npm test)",
       "Bash(npm run typecheck)",
       "mcp__playwright__browser_navigate",
       "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_fill_form",
+      "mcp__playwright__browser_hover",
+      "mcp__playwright__browser_select_option",
+      "mcp__playwright__browser_press_key",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_network_requests",
+      "mcp__playwright__browser_take_screenshot",
       "mcp__playwright__browser_close"
     ],
     "ask": [

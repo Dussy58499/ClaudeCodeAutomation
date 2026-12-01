@@ -14,9 +14,17 @@ export class LoginPage extends BasePage {
     this.loginButton = page.getByRole('button', { name: 'Login' });
   }
 
-  async login(username: string, password: string): Promise<void> {
+  async fillCredentials(username: string, password: string): Promise<void> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
+  }
+
+  async login(username: string, password: string): Promise<void> {
+    await this.fillCredentials(username, password);
     await this.loginButton.click();
+  }
+
+  async submitWithEnter(): Promise<void> {
+    await this.passwordInput.press('Enter');
   }
 }

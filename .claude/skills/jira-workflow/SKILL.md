@@ -5,7 +5,7 @@ description: Jira-driven test creation for project KAN. Use when the user says "
 
 # Jira workflow (project KAN)
 
-Jira is only an input source and a status tracker. The test itself is written following the generic workflow in `CLAUDE.md` and the `playwright` skill.
+Jira is only an input source and a status tracker. The test itself is created with the `automate-test` skill (write, debug, review, fix) and the `playwright` skill.
 
 ## Jira commands
 All Jira access goes through the CLI in `src/jira-cli.ts`, which wraps `src/jira.ts`. Credentials come from `.env`; never print or hardcode them. Do not write ad-hoc scripts.
@@ -22,7 +22,7 @@ npm run jira -- note KAN-X "<text>"               # append a paragraph to the de
 1. Fetch the task with `npm run jira -- get KAN-X`.
 2. Read the description and extract the test steps and acceptance criteria. If either is missing or ambiguous, ask the user instead of inventing them.
 3. Move the task to "In Progress" with `npm run jira -- move KAN-X "In Progress"` before starting any work.
-4. Run the generic test-creation workflow from `CLAUDE.md` with that input:
+4. Create the test with the `automate-test` skill, using that input:
    - Each Jira step becomes one `test.step()` with a matching name.
    - Each acceptance criterion becomes an `expect()` assertion.
 5. If the test fails, fix it before touching Jira again.
