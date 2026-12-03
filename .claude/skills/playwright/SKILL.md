@@ -16,6 +16,7 @@ Read `package.json`, `playwright.config.*`, nearby tests, `pages/`, `fixtures/`.
 - Native `<select>`: `selectOption()`. Custom hover menus: hover, then click the option.
 
 ## Page Objects
+- All locators live in Page Objects in `pages/`; specs never build locators inline.
 - Extend `BasePage` and set `protected readonly path`.
 - Declare locators as `readonly` fields, assigned in the constructor.
 - One method per user intent (`login(user, pass)`, `addToCart(name)`), not one per click.
@@ -43,7 +44,6 @@ Read `package.json`, `playwright.config.*`, nearby tests, `pages/`, `fixtures/`.
 ## TypeScript
 - Use explicit types where they improve clarity.
 - Avoid `any` unless justified.
-- Run `npm run typecheck` after changes.
 - Keep helpers small and intention-revealing.
 
 ## API testing

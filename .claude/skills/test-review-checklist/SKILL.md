@@ -5,23 +5,26 @@ description: Review checklist for Playwright/TypeScript tests in this project â€
 
 # Test review checklist
 
-## Project checklist (from `CLAUDE.md`)
+## Automated checks
+The mechanical rules listed in `CLAUDE.md` ("Project-specific rules") are enforced by `npm run lint`, which the main session runs after review. Flag violations you notice, but do not audit them line by line; spend the review on the checks below. Every `// lint-allow` comment needs a convincing reason; question weak ones.
+
+## Project checklist
+The coding standards are defined in the `playwright` skill. Check by hand what lint cannot:
 - Each input step is wrapped in `test.step()` with a matching name.
-- Each acceptance criterion has at least one `expect()`. No criterion is missing, and no assertion checks something that was not in the requirements.
-- `test` and `expect` are imported from `fixtures/test`, not `@playwright/test`.
-- Locators live in Page Objects in `pages/` (extending `BasePage`), and new Page Objects are registered in `fixtures/test.ts`.
-- Locator priority: `getByRole` / `getByLabel` / `getByPlaceholder` / `getByText` first, `getByTestId` only as a fallback. No XPath, no raw CSS such as `locator('[data-test=...]')`.
-- Native `<select>` uses `selectOption()`.
-- No hardcoded passwords; they come from `getPassword()`.
-- File name is `<feature>[-<aspect>].spec.ts` in kebab-case, one feature per file, with a `// KAN-X: <summary>` comment when tied to Jira.
+- Each acceptance criterion has at least one `expect()`. No criterion is missing, and no assertion invents an expected result that is not in the requirements (checkpoint assertions below are the exception).
+- **Checkpoint assertions.** Every step that navigates or changes page state (login, opening a page, submitting a form, clicking "Checkout", "Continue", "Finish") ends with an assertion that the step worked before the next step starts: `toHaveURL` for navigation, plus a visible heading or key element of the new state where useful. These check that the step happened, using behavior you saw in the app, so they are required even when the acceptance criteria do not mention them. Missing checkpoint after navigation = **Major**.
+- **Assertion strength.** For each assertion, ask: could the test still pass if the feature were broken? Prefer exact values over mere presence (`toHaveText('1')` over `toBeVisible()`, `toHaveURL(/inventory\.html/)` over no URL check, `toHaveCount(n)` over `not.toHaveCount(0)`) when the requirement or the app gives a concrete value. A test that only clicks through without verifying outcomes = **Critical**.
+- Locator choice follows the priority in the `playwright` skill (accessible locators before `getByTestId`); native `<select>` uses `selectOption()`.
+- New Page Objects follow the `playwright` skill's Page Object rules and are registered in `fixtures/test.ts`.
+- One feature per file, with the Jira comment described in `CLAUDE.md`.
 
 ## General checklist
 - Does each test verify observable user or API behavior?
 - Are expected results supported by requirements or existing product behavior?
 - Are positive, negative, and important boundary cases covered?
-- Are assertions web-first and retrying? Flag `expect(await locator.count())...`, `expect(await locator.textContent())...` and similar; use `toHaveCount`, `toHaveText` and so on.
+- **Absence checks** (`toBeHidden()`, `not.toBeVisible()`, `toHaveCount(0)`, `not.toHaveText(...)`) also pass when the locator matches nothing, so a typo or a changed test id makes them pass silently. Each one needs an earlier **presence check on the same locator** in the same test (for example `toBeVisible()` or `toHaveText('1')` before the action that removes it). Missing presence check on an acceptance criterion = **Major**.
 - Can tests run independently and in parallel?
-- Are retries, timeouts, and waits used appropriately (no `waitForTimeout`)?
+- Are retries and timeouts used appropriately?
 - Is the code consistent with the repository's TypeScript and Playwright conventions?
 
 ## Severity

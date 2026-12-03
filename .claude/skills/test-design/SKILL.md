@@ -31,7 +31,7 @@ Test users, all sharing one password (`SAUCE_PASSWORD`):
 Use these as data partitions. Confirm the actual behavior with Playwright MCP before treating it as an expected result.
 
 ## Output format
-Output feeds step 1 of the `CLAUDE.md` workflow, so for each scenario provide:
+Output feeds step 0 of the `automate-test` skill (the normalized input for `automation-engineer`), so for each scenario provide:
 - **ID** and **Title**
 - **Priority**
 - **Goal**
@@ -49,5 +49,3 @@ If there are open questions, or acceptance criteria based on assumptions, stop a
 
 ## Automation selection
 Recommend automation when a scenario is repeatable, stable, valuable for regression, and has an observable result. Flag scenarios that are better suited to exploratory, usability, visual, or one-off testing.
-
-Never invent business rules or expected results. Mark missing information as a question or assumption.

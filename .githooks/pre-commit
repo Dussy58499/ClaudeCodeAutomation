@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the project lint (test rules + Prettier check) before every commit.
+# Installed by `npm install` (the "prepare" script sets core.hooksPath to .githooks).
+# Bypass in an emergency with `git commit --no-verify`.
+
+echo "pre-commit: running npm run lint..."
+if ! npm run lint --silent; then
+  echo ""
+  echo "pre-commit: lint failed. Run 'npm run format', fix the remaining errors, stage the changes and commit again."
+  exit 1
+fi

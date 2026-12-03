@@ -20,15 +20,14 @@ npm run jira -- note KAN-X "<text>"               # append a paragraph to the de
 
 ## Steps for "pick up KAN-X"
 1. Fetch the task with `npm run jira -- get KAN-X`.
-2. Read the description and extract the test steps and acceptance criteria. If either is missing or ambiguous, ask the user instead of inventing them.
+2. Read the description and extract the test steps and acceptance criteria. If either is missing or ambiguous, handle it as in step 0 of the `automate-test` skill.
 3. Move the task to "In Progress" with `npm run jira -- move KAN-X "In Progress"` before starting any work.
-4. Create the test with the `automate-test` skill, using that input:
-   - Each Jira step becomes one `test.step()` with a matching name.
-   - Each acceptance criterion becomes an `expect()` assertion.
+4. Create the test with the `automate-test` skill, using that input plus the Jira key and summary.
 5. If the test fails, fix it before touching Jira again.
-6. Only after the test passes (you actually ran it and saw it pass):
-   - Append `✅ Automation test created: <filename>` with `npm run jira -- note`.
-   - Move the task to "Done" with `npm run jira -- move KAN-X Done --test <filename>`. The CLI re-runs the test and refuses to move the task if it fails.
+6. Only after the test passes (you actually ran it and saw it pass), in this order:
+   1. Move the task to "Done" with `npm run jira -- move KAN-X Done --test <filename>`. The CLI re-runs the test and refuses to move the task if it fails.
+   2. Only if the move succeeded, append `✅ Automation test created: <filename>` with `npm run jira -- note`.
+   - If the move is refused, do not append the note. Treat it as a failing test (debug it with the `automate-test` skill) and report it; the task stays In Progress.
 
 ## Rules
 - Project key is `KAN`.

@@ -35,11 +35,7 @@ function getClient(): AxiosInstance {
   const email = process.env.JIRA_EMAIL;
   const token = process.env.JIRA_API_TOKEN;
 
-  const missing = [
-    !baseUrl && 'JIRA_BASE_URL',
-    !email && 'JIRA_EMAIL',
-    !token && 'JIRA_API_TOKEN',
-  ].filter(Boolean);
+  const missing = [!baseUrl && 'JIRA_BASE_URL', !email && 'JIRA_EMAIL', !token && 'JIRA_API_TOKEN'].filter(Boolean);
   if (missing.length) {
     throw new Error(`Missing environment variables in .env: ${missing.join(', ')}`);
   }
@@ -61,9 +57,7 @@ function getClient(): AxiosInstance {
     return config;
   });
   client.interceptors.response.use((response) => {
-    console.log(
-      `[Jira] ${response.status} ${response.config.method?.toUpperCase()} ${response.config.url}`,
-    );
+    console.log(`[Jira] ${response.status} ${response.config.method?.toUpperCase()} ${response.config.url}`);
     return response;
   });
 
@@ -74,9 +68,7 @@ function getClient(): AxiosInstance {
 function toError(action: string, err: unknown): Error {
   if (axios.isAxiosError(err)) {
     const status = err.response?.status;
-    const data = err.response?.data as
-      | { errorMessages?: string[]; errors?: Record<string, string> }
-      | undefined;
+    const data = err.response?.data as { errorMessages?: string[]; errors?: Record<string, string> } | undefined;
     const details = [...(data?.errorMessages ?? []), ...Object.values(data?.errors ?? {})].join('; ');
     const msg = `${action} failed${status ? ` (HTTP ${status})` : ''}: ${details || err.message}`;
     console.error(`[Jira] ${msg}`);
@@ -179,7 +171,9 @@ export async function getTaskDescription(issueKey: string): Promise<string> {
     const { data } = await getClient().get(`/issue/${encodeURIComponent(issueKey)}`, {
       params: { fields: 'description' },
     });
-    return adfToText(data.fields.description).replace(/\n{3,}/g, '\n\n').trim();
+    return adfToText(data.fields.description)
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
   } catch (err) {
     throw toError(`getTaskDescription(${issueKey})`, err);
   }

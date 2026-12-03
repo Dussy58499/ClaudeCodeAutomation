@@ -4,11 +4,10 @@
     "allow": [
       "Bash(npm run jira -- get *)",
       "Bash(npm run jira -- list *)",
-      "Bash(npm run jira -- note *)",
       "Bash(npx playwright test *)",
-      "Bash(npx playwright show-trace *)",
       "Bash(npm test)",
       "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
       "mcp__playwright__browser_navigate",
       "mcp__playwright__browser_snapshot",
       "mcp__playwright__browser_click",
@@ -24,7 +23,8 @@
       "mcp__playwright__browser_close"
     ],
     "ask": [
-      "Bash(npm run jira -- move *)"
+      "Bash(npm run jira -- move *)",
+      "Bash(npm run jira -- note *)"
     ]
   }
 }

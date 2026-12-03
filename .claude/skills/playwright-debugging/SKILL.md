@@ -9,7 +9,9 @@ description: How to investigate failing or flaky Playwright tests in this projec
 - Locally `retries` is 0 and `trace` is `on-first-retry`, so a normal local run produces **no trace**. Re-run with tracing on:
   `npx playwright test <file> --project=chromium -g "<test title>" --trace on`
 - Artifacts land in `test-results/<test-folder>/` (`trace.zip`, `test-failed-*.png`, `video.webm`, `error-context.md`).
-- Open a trace with `npx playwright show-trace test-results/<test-folder>/trace.zip`, or read `error-context.md` for the page snapshot at failure.
+- Start with `error-context.md` (page snapshot at failure) and the `test-failed-*.png` screenshot (the Read tool shows images).
+- For the action-by-action log, extract the trace: `unzip -o test-results/<test-folder>/trace.zip -d test-results/<test-folder>/trace` and grep `trace.trace` (one JSON event per line) for the failing call.
+- Never run `npx playwright show-trace`, `show-report`, `--ui` or `--debug`: they open an interactive viewer that never exits and blocks the agent.
 - Use Playwright MCP to reproduce the steps in a live browser and check whether the selector or behavior exists.
 
 ## Procedure

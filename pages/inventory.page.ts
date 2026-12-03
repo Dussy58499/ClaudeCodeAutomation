@@ -5,16 +5,13 @@ export class InventoryPage extends BasePage {
   protected readonly path = '/inventory.html';
   readonly title: Locator;
   readonly items: Locator;
-  readonly cartLink: Locator;
-  readonly cartBadge: Locator;
+  readonly itemNames: Locator;
 
   constructor(page: Page) {
     super(page);
     this.title = page.getByTestId('title');
     this.items = page.getByTestId('inventory-item');
-    // Accessible name changes with the cart state ("Cart, empty", "Cart, 1 items").
-    this.cartLink = page.getByRole('button', { name: /^Cart,/ });
-    this.cartBadge = page.getByTestId('shopping-cart-badge');
+    this.itemNames = this.items.getByTestId('inventory-item-name');
   }
 
   /** The inventory card of the product with the given exact name. */
@@ -31,7 +28,8 @@ export class InventoryPage extends BasePage {
     return this.item(name).getByTestId('inventory-item-price').innerText();
   }
 
-  async openCart(): Promise<void> {
-    await this.cartLink.click();
+  /** Names of all products currently listed, in display order. Does not wait: assert the item count first. */
+  async getItemNames(): Promise<string[]> {
+    return this.itemNames.allInnerTexts();
   }
 }
